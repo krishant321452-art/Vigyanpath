@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VigyanPath Nepal — Class 9 & 10 Science Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --physics: #0284c7;
+      --physics-soft: #e0f2fe;
+      --chemistry: #d97706;
+      --chemistry-soft: #fef3c7;
+      --biology: #059669;
+      --biology-soft: #d1fae5;
+      --ict: #7c3aed;
+      --ict-soft: #ede9fe;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.15);
+      --physics: #38bdf8;
+      --physics-soft: rgba(56, 189, 248, 0.15);
+      --chemistry: #fbbf24;
+      --chemistry-soft: rgba(251, 191, 36, 0.15);
+      --biology: #34d399;
+      --biology-soft: rgba(52, 211, 153, 0.15);
+      --ict: #a78bfa;
+      --ict-soft: rgba(167, 139, 250, 0.15);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Floating Background Blobs */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      animation: floatBlob 16s infinite alternate ease-in-out;
+    }
+    .blob-1 { width: 420px; height: 420px; background: #6366f1; top: -120px; right: -80px; }
+    .blob-2 { width: 350px; height: 350px; background: #10b981; bottom: -100px; left: -100px; animation-delay: -6s; }
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-30px, 40px) scale(1.1); }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(248, 250, 252, 0.8);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease;
+    }
+    [data-theme="dark"] .navbar {
+      background: rgba(11, 17, 32, 0.82);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+    .atom-logo {
+      width: 34px;
+      height: 34px;
+      color: var(--primary);
+      animation: spinSlow 14s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .grade-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .grade-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .grade-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .icon-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Search Bar */
+    .search-box {
+      position: relative;
+      max-width: 480px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.95rem 3.5rem 0.95rem 3rem;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    .kbd {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Animated Hero Science Card */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 290px;
+    }
+    .orbit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      animation: floatCard 5s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-item strong { display: block; font-size: 1.15rem; color: var(--primary); }
+    .stat-item span { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Filters */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 4rem;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--text); }
+    .pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Chapters Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      animation: fadeUp 0.45s ease backwards;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+    .branch-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-Physics { background: var(--physics-soft); color: var(--physics); }
+    .tag-Chemistry { background: var(--chemistry-soft); color: var(--chemistry); }
+    .tag-Biology { background: var(--biology-soft); color: var(--biology); }
+    .tag-ICT { background: var(--ict-soft); color: var(--ict); }
+
+    .marks-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      line-height: 1.35;
+    }
+    .nepali-title {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border);
+    }
+    .status-dot {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--biology);
+    }
+    .status-dot.soon { color: var(--text-muted); }
+
+    /* Note Reader Modal */
+    .reader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1.5rem 1rem;
+      overflow-y: auto;
+    }
+    .reader-overlay.open { display: flex; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .reader-modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 820px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      margin: auto;
+      position: relative;
+      animation: scaleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .progress-track {
+      position: sticky;
+      top: 0;
+      height: 4px;
+      background: var(--surface-alt);
+      width: 100%;
+      z-index: 10;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      transition: width 0.15s ease;
+    }
+    .reader-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .reader-body {
+      padding: 2rem;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+    .reader-body h4 {
+      font-size: 1.15rem;
+      margin: 1.6rem 0 0.7rem;
+      color: var(--primary);
+    }
+    .reader-body ul {
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .reader-body li { margin-bottom: 0.45rem; }
+
+    /* Highlight & Formula Boxes */
+    .callout {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 14px 14px 0;
+      margin: 1.2rem 0;
+    }
+    .formula-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 1.2rem 0;
+      letter-spacing: 0.02em;
+    }
+
+    /* Interactive Mini-Lab */
+    .lab-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .lab-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin: 0.85rem 0;
+    }
+    .lab-inputs label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: block;
+    }
+    .lab-inputs input {
+      width: 100%;
+      margin-top: 0.25rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    /* Accordion Q&A */
+    details {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 0.65rem;
+      border: 1px solid var(--border);
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+    details p { margin-top: 0.65rem; color: var(--text-muted); font-size: 0.93rem; }
+
+    /* Quiz Widget */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      margin: 0.45rem 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .quiz-option:hover { border-color: var(--primary); }
+    .quiz-option.correct { background: var(--biology-soft); border-color: var(--biology); color: var(--biology); font-weight: 700; }
+    .quiz-option.wrong { background: #fee2e2; border-color: #ef4444; color: #dc2626; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2rem; text-align: center; }
+      .hero p, .search-box { margin-left: auto; margin-right: auto; }
+      .nav-inner { flex-wrap: wrap; }
+      .reader-header, .reader-body { padding: 1.25rem; }
+    }
+
+    @media print {
+      .navbar, .hero, .container, footer, .reader-header button, .progress-track { display: none !important; }
+      .reader-overlay { position: static; background: none; padding: 0; display: block !important; }
+      .reader-modal { box-shadow: none; border: none; max-width: 100%; }
+      .reader-body { max-height: none; overflow: visible; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <!-- Clean Sticky Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <svg class="atom-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="2" fill="currentColor"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/>
+        </svg>
+        <span>VigyanPath</span>
+      </div>
+
+      <div class="nav-actions">
+        <div class="grade-switch" role="tablist" aria-label="Select Grade">
+          <button class="grade-btn" data-grade="9" onclick="setGrade(9)">Class 9</button>
+          <button class="grade-btn active" data-grade="10" onclick="setGrade(10)">Class 10 (SEE)</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
+          🌙 <span class="hide-sm">Night</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Uncluttered Hero Section -->
+  <section class="hero">
+    <div>
+      <div class="badge-pill">🇳🇵 CDC Nepal Updated Syllabus • Free & Ad-Free</div>
+      <h1>Learn Secondary Science <span>Without the Clutter.</span></h1>
+      <p>Clean chapter-wise notes, SEE specification grid weightage, interactive formulas, and quick revision quizzes crafted for Class 9 & 10 students of Nepal.</p>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search chapter (e.g., Gravitation, Heredity, Honey Bee)..." oninput="renderCards()" />
+        <span class="kbd">Ctrl K</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="orbit-card">
+        <div style="font-size: 2.8rem; margin-bottom: 0.4rem;">🔬</div>
+        <h3 id="heroCardTitle" style="font-size: 1.2rem; font-weight: 800;">Class 10 (SEE) Science</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+          Focused, visual & exam-ready study guide
+        </p>
+        <div class="stat-row">
+          <div class="stat-item"><strong>19</strong><span>CDC Units</span></div>
+          <div class="stat-item"><strong>75</strong><span>Theory Marks</span></div>
+          <div class="stat-item"><strong>25</strong><span>Practical</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Chapter Grid -->
+  <main class="container">
+    <div class="filter-bar">
+      <div class="filter-pills">
+        <button class="pill active" onclick="setBranch('All', this)">All Units</button>
+        <button class="pill" onclick="setBranch('Physics', this)">⚡ Physics</button>
+        <button class="pill" onclick="setBranch('Chemistry', this)">🧪 Chemistry</button>
+        <button class="pill" onclick="setBranch('Biology', this)">🧬 Biology</button>
+        <button class="pill" onclick="setBranch('ICT', this)">📡 ICT & Universe</button>
+      </div>
+      <div id="unitCount" style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);"></div>
+    </div>
+
+    <div class="grid" id="chaptersGrid"></div>
+  </main>
+
+  <footer>
+    <p>Built for Nepali Secondary Level Students • Aligned with CDC Nepal Science & Technology Curriculum.</p>
+    <p style="margin-top: 0.35rem;">Tip: Teachers can easily add new chapter notes inside the <code>CHAPTER_DATA</code> list.</p>
+  </footer>
+
+  <!-- Distraction-Free Note Reader Modal -->
+  <div class="reader-overlay" id="readerOverlay" onclick="if(event.target === this) closeReader()">
+    <div class="reader-modal">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="reader-header">
+        <div>
+          <span id="readerBadge" class="branch-tag"></span>
+          <h2 id="readerTitle" style="margin-top: 0.5rem; font-size: 1.45rem;"></h2>
+          <p id="readerMeta" style="font-size: 0.85rem; color: var(--text-muted);"></p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="icon-btn" onclick="window.print()" title="Save as PDF / Print">🖨️ PDF</button>
+          <button class="icon-btn" onclick="closeReader()" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="reader-body" id="readerBody" onscroll="updateProgress()"></div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // EASY TEACHER CONTENT MANAGER:
+    // Add or edit chapters below! Full notes appear when clicked.
+    // ============================================================
+    const CHAPTER_DATA = {
+      10: [
+        {
+          unit: 1, branch: "Physics", marks: "3 Marks",
+          title: "Scientific Learning", nepali: "वैज्ञानिक अध्ययन",
+          summary: "Variables in research, fundamental & derived units, and unit-wise analysis of equations.",
+          ready: true,
+          content: `
+            <div class="callout"><strong>Learning Goal:</strong> Understand independent, dependent, and controlled variables, plus verify physical equations using SI units.</div>
+            <h4>1. Variables in Scientific Research</h4>
+            <ul>
+              <li><strong>Independent Variable:</strong> The factor changed deliberately by the experimenter (e.g., length of a pendulum).</li>
+              <li><strong>Dependent Variable:</strong> The factor measured as a result (e.g., time period).</li>
+              <li><strong>Controlled Variable:</strong> Factors kept constant to keep the test fair (e.g., mass of bob).</li>
+            </ul>
+            <h4>2. Fundamental vs Derived Units</h4>
+            <div class="formula-box">Force (N) = kg · m · s⁻² &nbsp;|&nbsp; Power (W) = kg · m² · s⁻³</div>
+            <details><summary>SEE Important Q: Why is Newton called a derived unit?</summary>
+              <p>Because 1 Newton depends on three fundamental units: kilogram (mass), meter (length), and second (time): 1 N = 1 kg·m/s².</p>
+            </details>
+          `,
+          quiz: {
+            q: "Which of the following is a fundamental SI unit?",
+            options: ["Newton (N)", "Joule (J)", "Kelvin (K)", "Pascal (Pa)"],
+            answer: 2
+          }
+        },
+        {
+          unit: 2, branch: "Biology", marks: "4 Marks",
+          title: "Classification of Living Beings", nepali: "सजीवहरूको वर्गीकरण",
+          summary: "Five-kingdom system, Plantae divisions, Invertebrate phyla, and Chordata/Vertebrata.",
+          ready: false
+        },
+        {
+          unit: 3, branch: "Biology", marks: "3 Marks",
+          title: "Honey Bee", nepali: "मौरी",
+          summary: "Structure, caste division (Queen, Drone, Worker), complete metamorphosis, and apiculture.",
+          ready: false
+        },
+        {
+          unit: 4, branch: "Biology", marks: "5 Marks",
+          title: "Heredity", nepali: "वंशाणुक्रम",
+          summary: "Mitosis & Meiosis, DNA/RNA, Sex determination, Mendel's laws, and IVF/genetic technology.",
+          ready: true,
+          content: `
+            <div class="callout"><strong>Key Exam Focus:</strong> Differences between Mitosis & Meiosis, Mendel's Monohybrid Cross (3:1 phenotypic ratio), and Sex Determination in Humans.</div>
+            <h4>1. Cell Division Quick Comparison</h4>
+            <ul>
+              <li><strong>Mitosis:</strong> Occurs in somatic cells; produces 2 identical diploid (2n) daughter cells; helps in growth and repair.</li>
+              <li><strong>Meiosis:</strong> Occurs in reproductive cells; produces 4 haploid (n) gametes; maintains constant chromosome number across generations.</li>
+            </ul>
+            <h4>2. Mendel's Laws</h4>
+            <ul>
+              <li><strong>Law of Dominance:</strong> When pure tall (TT) and pure dwarf (tt) pea plants are crossed, all F1 hybrids (Tt) appear tall.</li>
+              <li><strong>Law of Segregation:</strong> Alleles separate during gamete formation without mixing (F2 gives 3:1 phenotypic and 1:2:1 genotypic ratio).</li>
+            </ul>
+            <details><summary>SEE Important Q: How is sex determined in humans?</summary>
+              <p>Females produce only X-type eggs (XX), while males produce 50% X and 50% Y sperms (XY). Fertilization of X egg with Y sperm produces a boy (XY), and with X sperm produces a girl (XX).</p>
+            </details>
+          `,
+          quiz: {
+            q: "What is the genotypic ratio in the F2 generation of Mendel's monohybrid cross?",
+            options: ["3 : 1", "1 : 2 : 1", "9 : 3 : 3 : 1", "2 : 1"],
+            answer: 1
+          }
+        },
+        {
+          unit: 5, branch: "Biology", marks: "6 Marks",
+          title: "Physiological Structure & Life Process", nepali: "शारीरिक संरचना र जीवन प्रक्रिया",
+          summary: "Human blood circulation, heart structure, blood pressure, blood groups, and heart health.",
+          ready: false
+        },
+        {
+          unit: 6, branch: "Biology", marks: "5 Marks",
+          title: "Nature and Environment", nepali: "प्रकृति र वातावरण",
+          summary: "Climate change, endangered flora/fauna, and medicinal plants of Nepal (Yarsagumba, Tulsi, etc.).",
+          ready: false
+        },
+        {
+          unit: 7, branch: "Physics", marks: "6 Marks",
+          title: "Motion and Force (Gravitation)", nepali: "बल र चाल (गुरुत्वाकर्षण)",
+          summary: "Newton's law of gravitation, gravity, acceleration due to gravity (g), freefall, and weightlessness.",
+          ready: true,
+          interactiveLab: "gravity",
+          content: `
+            <div class="callout"><strong>High-Yield SEE Chapter (6 Marks):</strong> Expect 1 numerical problem + 1 conceptual short/long question from Gravitation!</div>
+            <h4>1. Newton's Universal Law of Gravitation</h4>
+            <p>Every object in the universe attracts every other object with a force directly proportional to the product of their masses and inversely proportional to the square of the distance between their centers.</p>
+            <div class="formula-box">F = G · (m₁ · m₂) / d² &nbsp;&nbsp;(where G = 6.67 × 10⁻¹¹ N·m²/kg²)</div>
+            <h4>2. Acceleration Due to Gravity (g)</h4>
+            <p>On Earth's surface, <strong>g = GM / R² ≈ 9.8 m/s²</strong>. Notice that <em>g</em> does <strong>not</strong> depend on the mass of the falling body (verified by Galileo's Coin & Feather experiment in vacuum).</p>
+            <details><summary>SEE Important Q: Why is the value of 'g' greater at the poles than at the equator?</summary>
+              <p>Earth is slightly flattened at the poles (smaller radius R) and bulged at the equator (larger R). Since g ∝ 1/R², 'g' is greater at the poles (9.83 m/s²) than at the equator (9.78 m/s²).</p>
+            </details>
+          `,
+          quiz: {
+            q: "If the distance between two masses is doubled while keeping masses constant, the gravitational force becomes:",
+            options: ["2 times", "4 times", "1/2 times", "1/4 times"],
+            answer: 3
+          }
+        },
+        {
+          unit: 8, branch: "Physics", marks: "5 Marks",
+          title: "Pressure", nepali: "चाप",
+          summary: "Liquid pressure, Pascal's law, hydraulic machines, upthrust, and Archimedes' principle.",
+          ready: false
+        },
+        {
+          unit: 9, branch: "Physics", marks: "4 Marks",
+          title: "Heat", nepali: "ताप",
+          summary: "Thermal energy, specific heat capacity (Q = msΔt), and anomalous expansion of water.",
+          ready: false
+        },
+        {
+          unit: 10, branch: "Physics", marks: "5 Marks",
+          title: "Wave (Light)", nepali: "तरङ्ग (प्रकाश)",
+          summary: "Refraction, total internal reflection, lenses, ray diagrams, human eye & defects of vision.",
+          ready: false
+        },
+        {
+          unit: 11, branch: "Physics", marks: "6 Marks",
+          title: "Electricity and Magnetism", nepali: "विद्युत् र चुम्बकत्व",
+          summary: "AC/DC current, magnetic effect of current, electromagnetic induction, motors, and transformers.",
+          ready: false
+        },
+        {
+          unit: 12, branch: "ICT", marks: "2 Marks",
+          title: "The Universe", nepali: "ब्रह्माण्ड",
+          summary: "Gravitational force in galaxies, Big Bang theory, Hubble's law, and future of the universe.",
+          ready: false
+        },
+        {
+          unit: 13, branch: "ICT", marks: "5 Marks",
+          title: "Information & Communication Tech", nepali: "सूचना तथा सञ्चार प्रविधि",
+          summary: "Analog vs Digital signals, signal transmission, digital citizenship (Netizen), and video editing.",
+          ready: false
+        },
+        {
+          unit: 14, branch: "Chemistry", marks: "4 Marks",
+          title: "Classification of Elements", nepali: "तत्त्वहरूको वर्गीकरण",
+          summary: "Modern periodic table, electronic configuration (s,p,d,f), reactivity trends in groups & periods.",
+          ready: false
+        },
+        {
+          unit: 15, branch: "Chemistry", marks: "4 Marks",
+          title: "Chemical Reaction", nepali: "रासायनिक प्रतिक्रिया",
+          summary: "Types of chemical reactions, balanced equations, and factors affecting rate of reaction.",
+          ready: true,
+          content: `
+            <div class="callout"><strong>Key Concept:</strong> A chemical reaction rearranges atoms to form new substances, conserving total mass.</div>
+            <h4>1. Types of Chemical Reactions</h4>
+            <ul>
+              <li><strong>Combination:</strong> 2Mg + O₂ → 2MgO</li>
+              <li><strong>Decomposition:</strong> CaCO₃ → CaO + CO₂ (on heating)</li>
+              <li><strong>Single Displacement:</strong> Zn + H₂SO₄ → ZnSO₄ + H₂↑</li>
+              <li><strong>Double Displacement (Acid-Base):</strong> NaOH + HCl → NaCl + H₂O</li>
+            </ul>
+            <h4>2. Factors Increasing Rate of Reaction</h4>
+            <p>Higher temperature, larger surface area (powdered solid), higher concentration, and presence of a <strong>positive catalyst</strong> (e.g., MnO₂ in H₂O₂ decomposition).</p>
+          `,
+          quiz: {
+            q: "Which catalyst speeds up the decomposition of Potassium Chlorate (KClO₃)?",
+            options: ["Iron (Fe)", "Manganese dioxide (MnO₂)", "Nickel (Ni)", "Glycerol"],
+            answer: 1
+          }
+        },
+        {
+          unit: 16, branch: "Chemistry", marks: "4 Marks",
+          title: "Gases", nepali: "ग्यासहरू",
+          summary: "Lab preparation & properties of Carbon Dioxide (CO₂) and Ammonia (NH₃), greenhouse effect.",
+          ready: false
+        },
+        {
+          unit: 17, branch: "Chemistry", marks: "3 Marks",
+          title: "Metal and Non-Metal", nepali: "धातु र अधातु",
+          summary: "Metallurgy basics and extraction/ores of Iron, Aluminium, Copper, and Silver.",
+          ready: false
+        },
+        {
+          unit: 18, branch: "Chemistry", marks: "3 Marks",
+          title: "Hydrocarbon and Its Compounds", nepali: "हाइड्रोकार्बन र यसका यौगिकहरू",
+          summary: "Alkanes, Alkenes, Alkynes, IUPAC naming, homologous series, and common alcohols.",
+          ready: false
+        },
+        {
+          unit: 19, branch: "Chemistry", marks: "3 Marks",
+          title: "Chemicals Used in Daily Life", nepali: "दैनिक जीवनमा प्रयोग हुने रसायनहरू",
+          summary: "Food preservatives, soaps & detergents, pesticides, and chemical pollution control.",
+          ready: false
+        }
+      ],
+      9: [
+        {
+          unit: 1, branch: "Physics", marks: "3 Marks",
+          title: "Scientific Study", nepali: "वैज्ञानिक अध्ययन",
+          summary: "Science process skills, fields of science, and laboratory safety precautions.",
+          ready: true,
+          content: `
+            <div class="callout"><strong>Welcome to Grade 9 Science!</strong> Scientific study starts with observation, questioning, forming a hypothesis, and testing via fair experiments.</div>
+            <h4>Core Science Process Skills</h4>
+            <ul>
+              <li>Observing & Classifying</li>
+              <li>Measuring with standard SI instruments</li>
+              <li>Inferring, Predicting, and Communicating results</li>
+            </ul>
+          `,
+          quiz: {
+            q: "A testable prediction made before conducting an experiment is called a:",
+            options: ["Conclusion", "Hypothesis", "Theory", "Observation"],
+            answer: 1
+          }
+        },
+        {
+          unit: 2, branch: "ICT", marks: "7 Marks",
+          title: "Information & Communication Tech", nepali: "सूचना तथा सञ्चार प्रविधि",
+          summary: "Search engines, cyber security, online safety, and digital tools.",
+          ready: false
+        },
+        {
+          unit: 3, branch: "Biology", marks: "3 Marks",
+          title: "Classification of Living Beings", nepali: "सजीवहरूको वर्गीकरण",
+          summary: "Binomial nomenclature and characteristics of Monera, Protista, Fungi, Plantae, Animalia.",
+          ready: false
+        },
+        {
+          unit: 4, branch: "Biology", marks: "2 Marks",
+          title: "Life Cycle (Mushroom)", nepali: "जीवन चक्र (च्याउ)",
+          summary: "Structure, lifecycle, farming, nutritional value, and safe storage of mushrooms.",
+          ready: false
+        },
+        {
+          unit: 5, branch: "Biology", marks: "3 Marks",
+          title: "Evolution", nepali: "क्रमविकास",
+          summary: "Evidences of organic evolution, Lamarckism, and Darwin's theory of natural selection.",
+          ready: false
+        },
+        {
+          unit: 6, branch: "Biology", marks: "8 Marks",
+          title: "Body Structure and Life Process", nepali: "शारीरिक संरचना र जीवन प्रक्रिया",
+          summary: "Human nervous system, glandular system, digestion, and respiratory processes.",
+          ready: false
+        },
+        {
+          unit: 8, branch: "Physics", marks: "5 Marks",
+          title: "Force and Motion", nepali: "बल र चाल",
+          summary: "Distance vs displacement, velocity, acceleration, equations of motion, and Newton's laws.",
+          ready: true,
+          content: `
+            <div class="callout"><strong>Key Formulas:</strong> Master the 3 equations of uniform linear motion to solve any Class 9 Physics numerical!</div>
+            <div class="formula-box">
+              v = u + at &nbsp;|&nbsp; s = ut + ½at² &nbsp;|&nbsp; v² = u² + 2as
+            </div>
+            <ul>
+              <li><strong>Newton's 1st Law (Inertia):</strong> A body remains at rest or uniform motion unless acted on by an external force.</li>
+              <li><strong>Newton's 2nd Law:</strong> F = ma (Force = mass × acceleration).</li>
+              <li><strong>Newton's 3rd Law:</strong> Every action has an equal and opposite reaction.</li>
+            </ul>
+          `,
+          quiz: {
+            q: "What is the SI unit of acceleration?",
+            options: ["m/s", "m/s²", "kg·m/s", "N·s"],
+            answer: 1
+          }
+        },
+        {
+          unit: 11, branch: "Physics", marks: "7 Marks",
+          title: "Wave (Sound & Light)", nepali: "तरङ्ग",
+          summary: "Longitudinal vs transverse waves, speed of sound, echo, and reflection of light.",
+          ready: false
+        },
+        {
+          unit: 14, branch: "Chemistry", marks: "6 Marks",
+          title: "Atomic Structure & Chemical Bond", nepali: "पारमाणविक संरचना र रासायनिक बन्धन",
+          summary: "Subatomic particles, valency, electrovalent (ionic) and covalent bonding.",
+          ready: false
+        }
+      ]
+    };
+
+    let currentGrade = 10;
+    let currentBranch = 'All';
+
+    function setGrade(grade) {
+      currentGrade = grade;
+      document.querySelectorAll('.grade-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.grade) === grade);
+      });
+      document.getElementById('heroCardTitle').textContent =
+        grade === 10 ? 'Class 10 (SEE) Science' : 'Class 9 Science & Tech';
+      renderCards();
+    }
+
+    function setBranch(branch, el) {
+      currentBranch = branch;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('chaptersGrid');
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const list = CHAPTER_DATA[currentGrade].filter(ch => {
+        const matchBranch = currentBranch === 'All' || ch.branch === currentBranch;
+        const matchQuery =
+          ch.title.toLowerCase().includes(query) ||
+          ch.nepali.includes(query) ||
+          ch.summary.toLowerCase().includes(query);
+        return matchBranch && matchQuery;
+      });
+
+      document.getElementById('unitCount').textContent = `Showing ${list.length} unit(s)`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; color:var(--text-muted);">No matching units found. Try another keyword!</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((ch, idx) => `
+        <article class="card" style="animation-delay: ${idx * 0.03}s" onclick="openReader(${ch.unit})">
+          <div>
+            <div class="card-top">
+              <span class="branch-tag tag-${ch.branch}">${ch.branch}</span>
+              <span class="marks-badge">Unit ${ch.unit} • ${ch.marks}</span>
+            </div>
+            <h3>${ch.title}</h3>
+            <div class="nepali-title">${ch.nepali}</div>
+            <p>${ch.summary}</p>
+          </div>
+          <div class="card-footer">
+            <span>${ch.ready ? 'Read Full Note →' : 'View Outline →'}</span>
+            <span class="status-dot ${ch.ready ? '' : 'soon'}">${ch.ready ? '● Interactive Ready' : '○ Coming Soon'}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openReader(unitNum) {
+      const ch = CHAPTER_DATA[currentGrade].find(c => c.unit === unitNum);
+      if (!ch) return;
+
+      const badge = document.getElementById('readerBadge');
+      badge.textContent = `Class ${currentGrade} • Unit ${ch.unit} • ${ch.branch}`;
+      badge.className = `branch-tag tag-${ch.branch}`;
+
+      document.getElementById('readerTitle').textContent = `${ch.title} (${ch.nepali})`;
+      document.getElementById('readerMeta').textContent = `SEE/Exam Weightage: ${ch.marks} • CDC Nepal Curriculum`;
+
+      let html = ch.ready ? ch.content : `
+        <div class="callout">
+          <strong>Note Coming Soon!</strong><br>
+          Topic Overview: ${ch.summary}<br><br>
+          <em>(Teacher tip: Add the full HTML note inside <code>CHAPTER_DATA[${currentGrade}]</code> for Unit ${ch.unit}.)</em>
+        </div>
+      `;
+
+      // Interactive Physics Mini-Lab for Gravitation
+      if (ch.interactiveLab === 'gravity') {
+        html += `
+          <div class="lab-box">
+            <strong>🧪 Interactive Gravitation Calculator (Try It!)</strong>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Test how mass and distance change gravitational force F = G·m₁·m₂ / d²</p>
+            <div class="lab-inputs">
+              <div><label>Mass 1 (kg)<input type="number" id="m1" value="100" oninput="calcGravity()"></label></div>
+              <div><label>Mass 2 (kg)<input type="number" id="m2" value="50" oninput="calcGravity()"></label></div>
+              <div><label>Distance d (m)<input type="number" id="dist" value="2" min="0.1" step="0.5" oninput="calcGravity()"></label></div>
+            </div>
+            <div id="gravResult" style="font-weight:700; color:var(--primary);"></div>
+          </div>
+        `;
+      }
+
+      // Quick Self-Check Quiz
+      if (ch.quiz) {
+        html += `
+          <div class="lab-box">
+            <strong>⚡ Quick 1-Question Check</strong>
+            <p style="margin:0.5rem 0 0.75rem; font-weight:600;">${ch.quiz.q}</p>
+            <div id="quizBox">
+              ${ch.quiz.options.map((opt, i) => `
+                <button class="quiz-option" onclick="checkQuiz(this, ${i}, ${ch.quiz.answer})">${opt}</button>
+              `).join('')}
+            </div>
+            <div id="quizFeedback" style="margin-top:0.5rem; font-size:0.88rem; font-weight:700;"></div>
+          </div>
+        `;
+      }
+
+      const body = document.getElementById('readerBody');
+      body.innerHTML = html;
+      body.scrollTop = 0;
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('readerOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      if (ch.interactiveLab === 'gravity') calcGravity();
+    }
+
+    function calcGravity() {
+      const m1 = parseFloat(document.getElementById('m1').value) || 0;
+      const m2 = parseFloat(document.getElementById('m2').value) || 0;
+      const d = parseFloat(document.getElementById('dist').value) || 1;
+      const G = 6.67e-11;
+      const F = (G * m1 * m2) / (d * d);
+      document.getElementById('gravResult').textContent = `Gravitational Force (F) = ${F.toExponential(3)} N`;
+    }
+
+    function checkQuiz(btn, selected, correct) {
+      const buttons = document.querySelectorAll('#quizBox .quiz-option');
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === correct) b.classList.add('correct');
+        else if (idx === selected) b.classList.add('wrong');
+      });
+      document.getElementById('quizFeedback').textContent =
+        selected === correct ? '🎉 Correct! Great job.' : '❌ Not quite — the green option is correct.';
+    }
+
+    function closeReader() {
+      document.getElementById('readerOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateProgress() {
+      const el = document.getElementById('readerBody');
+      const max = el.scrollHeight - el.clientHeight;
+      const pct = max > 0 ? (el.scrollTop / max) * 100 : 100;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeToggle').innerHTML = isDark ? '🌙 <span>Night</span>' : '☀️ <span>Day</span>';
+    }
+
+    // Keyboard Shortcuts: Ctrl+K to search, Esc to close reader
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+      if (e.key === 'Escape') closeReader();
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
